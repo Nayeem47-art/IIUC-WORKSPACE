@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 212 36% 7%;
+    --foreground: 40 25% 94%;
+    --card: 212 30% 11%;
+    --secondary: 212 25% 16%;
+    --muted-foreground: 212 15% 66%;
+    --border: 212 22% 22%;
+    --primary: 27 96% 56%;
+    --primary-foreground: 212 40% 8%;
+    --destructive: 0 72% 52%;
+    --ring: 27 96% 62%;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-wide; }
+}
+
+/* Landing animations (MNTN-style hero) */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: translateX(-2%); } to { transform: translateX(2%); } }
+@keyframes pulseLine { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.drift { animation: drift 14s ease-in-out infinite alternate; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .drift { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
