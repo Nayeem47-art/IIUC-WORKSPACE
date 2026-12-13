@@ -18,9 +18,9 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="bg-primary px-4 py-1.5 text-center text-xs font-semibold tracking-wide text-primary-foreground">
-        International Islamic University, Chattogram
-      </div>
+      <div className="bg-primary px-4 py-2 text-center text-base font-semibold tracking-wide text-primary-foreground">
+  International Islamic University, Chattogram
+</div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3" aria-label="Main">
           <Link to="/" onClick={close} className="mr-auto flex items-center gap-2 font-display text-2xl font-bold">
